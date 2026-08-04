@@ -1,0 +1,25 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# Mobile binaries
+*.apk binary
+*.aab binary
+*.keystore binary
+*.jks binary
+
+# Archives
+*.zip binary
