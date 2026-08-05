@@ -29,8 +29,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#F8FAFC",
+          "image": "./assets/images/allygo-icon.png",
           "imageWidth": 76
         }
       ]
