@@ -121,6 +121,7 @@ export function OnboardingIntroductionScreen() {
         <PageIndicator
           currentIndex={currentIndex}
           pageCount={introductionSlides.length}
+          onPagePress={setCurrentIndex}
         />
         <Pressable
           accessibilityRole="button"

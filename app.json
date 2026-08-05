@@ -30,7 +30,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#F8FAFC",
-          "image": "./assets/images/allygo-icon.png",
+          "image": "./assets/images/allygo-logo.png",
           "imageWidth": 76
         }
       ]
