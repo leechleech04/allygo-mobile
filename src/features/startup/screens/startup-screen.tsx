@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useAuthStore } from "@/features/auth";
 import { colors } from "@/theme/tokens";
 
 import { LoadingStatus } from "../components/loading-status";
@@ -62,10 +63,23 @@ async function openStore() {
 export function StartupScreen() {
   const insets = useSafeAreaInsets();
   const releasePolicyQuery = useAppReleasePolicy();
+  const authStatus = useAuthStore((auth) => auth.status);
+  const session = useAuthStore((auth) => auth.session);
+  const initializeAuth = useAuthStore((auth) => auth.initialize);
   const [optionalUpdateSkipped, setOptionalUpdateSkipped] = useState(false);
 
+  useEffect(() => {
+    void initializeAuth();
+  }, [initializeAuth]);
+
   const state = useMemo<StartupState>(() => {
-    if (releasePolicyQuery.isPending) return "loading";
+    if (
+      releasePolicyQuery.isPending ||
+      authStatus === "idle" ||
+      authStatus === "loading"
+    ) {
+      return "loading";
+    }
     if (releasePolicyQuery.isError || !releasePolicyQuery.data) {
       return "network-error";
     }
@@ -89,6 +103,7 @@ export function StartupScreen() {
     return "ready";
   }, [
     optionalUpdateSkipped,
+    authStatus,
     releasePolicyQuery.data,
     releasePolicyQuery.isError,
     releasePolicyQuery.isPending,
@@ -96,9 +111,23 @@ export function StartupScreen() {
 
   useEffect(() => {
     if (state === "ready") {
-      router.replace("/onboarding");
+      if (authStatus !== "authenticated" || !session) {
+        router.replace("/onboarding");
+        return;
+      }
+
+      if (!session.user.onboardingCompleted) {
+        router.replace("/(protected)/initial-setup");
+        return;
+      }
+
+      router.replace(
+        session.user.currentUiMode === "HELPER"
+          ? "/(protected)/(helper-tabs)"
+          : "/(protected)/(traveler-tabs)",
+      );
     }
-  }, [state]);
+  }, [authStatus, session, state]);
 
   const cardBottom = Math.max(insets.bottom + 72, 88);
   const versionBottom = Math.max(insets.bottom + 14, 30);

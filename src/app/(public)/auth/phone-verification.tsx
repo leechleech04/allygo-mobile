@@ -1,3 +1,3 @@
-export default function RouteScreen() {
-  return null;
-}
+import { PhoneVerificationScreen } from "@/features/auth/screens/phone-verification-screen";
+
+export default PhoneVerificationScreen;

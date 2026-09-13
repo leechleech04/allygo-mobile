@@ -1,3 +1,3 @@
-export default function RouteScreen() {
-  return null;
-}
+import { OnboardingCompleteScreen } from "@/features/onboarding/screens/onboarding-complete-screen";
+
+export default OnboardingCompleteScreen;

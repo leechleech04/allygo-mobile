@@ -1,7 +1,4 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
-
-export const onboardingCompletedStorageKey =
-  "@allygo/onboarding-completed";
+export const onboardingCompletedStorageKey = "@allygo/onboarding-completed";
 
 export async function hasCompletedOnboardingIntroduction() {
   // 항상 온보딩을 표시하기 위해 완료 여부를 false로 반환합니다.

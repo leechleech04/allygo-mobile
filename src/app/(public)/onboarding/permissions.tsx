@@ -1,3 +1,3 @@
-export default function RouteScreen() {
-  return null;
-}
+import { PermissionScreen } from "@/features/onboarding/screens/permission-screen";
+
+export default PermissionScreen;

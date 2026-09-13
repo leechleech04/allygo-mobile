@@ -1,3 +1,3 @@
-export default function RouteScreen() {
-  return null;
-}
+import { InitialSettingsScreen } from "@/features/onboarding/screens/initial-settings-screen";
+
+export default InitialSettingsScreen;

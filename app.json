@@ -33,6 +33,33 @@
           "image": "./assets/images/allygo-logo.png",
           "imageWidth": 76
         }
+      ],
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "현장 지원과 주변 도우미 연결을 위해 위치를 사용합니다."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "도움 요청 이미지와 인증 자료를 촬영하기 위해 카메라를 사용합니다.",
+          "microphonePermission": "음성 도움 요청과 지원 통화를 위해 마이크를 사용합니다.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "음성 도움 요청과 지원 통화를 위해 마이크를 사용합니다."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2563EB"
+        }
       ]
     ],
     "experiments": {

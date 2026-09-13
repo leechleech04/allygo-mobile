@@ -1,3 +1,3 @@
-export default function RouteScreen() {
-  return null;
-}
+import { SafetyPolicyScreen } from "@/features/onboarding/screens/safety-policy-screen";
+
+export default SafetyPolicyScreen;

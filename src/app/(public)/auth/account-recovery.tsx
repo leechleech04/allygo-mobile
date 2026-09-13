@@ -1,3 +1,3 @@
-export default function RouteScreen() {
-  return null;
-}
+import { AccountRecoveryScreen } from "@/features/auth/screens/account-recovery-screen";
+
+export default AccountRecoveryScreen;
